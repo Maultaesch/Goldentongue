@@ -1,11 +1,12 @@
 {
-  "name": "goldentongue-api",
+  "name": "goldentongue-members-site",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "test": "node --experimental-strip-types --test test/gateway.test.ts"
+    "test": "node --experimental-strip-types --test test/members.test.ts",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "build": "wrangler pages functions build --outdir dist-worker"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250101.0",
